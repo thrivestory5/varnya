@@ -71,7 +71,7 @@
   /* Layout */
   --container-max: 1380px;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
-  --nav-height: 76px;
+  --nav-height: 92px;
 
   /* Motion */
   --duration-fast: 120ms;
