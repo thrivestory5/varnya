@@ -371,6 +371,6 @@ export const FAQS = [
   },
   {
     q: 'How can I become an official Varnya reseller?',
-    a: 'We welcome both Indonesian and international retail and online partners. Use the Reseller Inquiry option in our Concierge section or email hello@varnyathefinesttouch.com directly.'
+    a: 'We welcome both Indonesian and international retail and online partners. Use the Reseller Inquiry option in our Concierge section or message our WhatsApp Concierge (+62 877-6299-7429) directly.'
   }
 ];

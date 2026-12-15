@@ -421,7 +421,7 @@ function initConciergeForm() {
     intro.textContent = isReseller
       ? 'Grow with Varnya. We welcome domestic (Indonesia) and international retail or online partners. Share your region and channel below.'
       : 'Have a question about our formulas, your skin type, or an existing order? Fill out the form below and we will get back to you promptly.';
-    submitLabel.textContent = isReseller ? 'Submit Reseller Inquiry' : 'Send Inquiry via WhatsApp / Email';
+    submitLabel.textContent = isReseller ? 'Send Reseller Inquiry via WhatsApp' : 'Chat via WhatsApp';
     feedback.textContent = '';
   };
 
@@ -434,18 +434,17 @@ function initConciergeForm() {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = document.getElementById('c-name').value.trim();
-    const email = document.getElementById('c-email').value.trim();
     const region = document.getElementById('c-region').value.trim();
     const message = document.getElementById('c-message').value.trim();
 
-    if (!name || !email || !message) {
+    if (!name || !message) {
       feedback.style.color = 'var(--error)';
       feedback.textContent = 'Please complete all required fields before sending.';
       return;
     }
 
     const prefix = state.formMode === 'reseller' ? '[Varnya Reseller Inquiry]' : '[Varnya Concierge Inquiry]';
-    const text = `${prefix}\nName: ${name}\nEmail: ${email}${region ? `\nRegion/Channel: ${region}` : ''}\nMessage: ${message}`;
+    const text = `${prefix}\nName: ${name}${region ? `\nRegion/Channel: ${region}` : ''}\nMessage: ${message}`;
     const waUrl = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
     feedback.style.color = 'var(--success)';
