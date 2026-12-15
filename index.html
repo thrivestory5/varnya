@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F6F3EE">
+  <meta name="description" content="Varnya — The Finest Touch. Architectural daily skincare formulated in Indonesia. BPOM notified and Halal certified essentials for morning and evening rituals.">
+  <title>Varnya — The Finest Touch | Daily Skincare Maison</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-mark" aria-label="Varnya — The Finest Touch Home">
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M7 9L15.5 27L24 9" stroke="#9E7B4F" stroke-width="1.5" stroke-linecap="square"/>
+          <path d="M16 27L24.5 9L29 19" stroke="#181614" stroke-width="1.2" stroke-linecap="square"/>
+          <line x1="20" y1="19" x2="29" y2="19" stroke="#9E7B4F" stroke-width="1.2"/>
+        </svg>
+        <span class="brand-mark-text">
+          <span class="brand-wordmark">VARNYA</span>
+          <span class="brand-sub">The Finest Touch</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#philosophy">Philosophy</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#ritual">Ritual</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#concierge">Concierge</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="open-bag-btn" aria-label="Open order bag">
+          <span>Bag</span>
+          <span class="bag-count tabular" id="bag-count">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <line x1="4" y1="8" x2="20" y2="8"/>
+            <line x1="4" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Overlay -->
+  <div id="mobile-nav" hidden style="position:fixed;inset:var(--nav-height) 0 0 0;z-index:35;background:var(--bg-canvas);padding:2rem var(--gutter);border-top:1px solid var(--border-hairline);">
+    <ul style="list-style:none;display:flex;flex-direction:column;gap:1.5rem;font-family:var(--font-display);font-size:2rem;">
+      <li><a href="#philosophy" class="mobile-nav-link">Philosophy</a></li>
+      <li><a href="#collection" class="mobile-nav-link">Our Collection</a></li>
+      <li><a href="#ritual" class="mobile-nav-link">AM / PM Ritual</a></li>
+      <li><a href="#journal" class="mobile-nav-link">Journal</a></li>
+      <li><a href="#concierge" class="mobile-nav-link">Concierge &amp; FAQ</a></li>
+    </ul>
+  </div>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Hero">
+      <div class="hero-media">
+        <img src="assets/images/hero-campaign.jpg" alt="Varnya skincare vessels on travertine stone in warm morning light" width="1600" height="900">
+        <div class="hero-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div>
+          <span class="font-mono-label hero-eyebrow">Quality in Every Touch · BPOM &amp; Halal Certified</span>
+          <h1 class="font-display hero-title">The Finest Touch</h1>
+          <p class="hero-lead prose">
+            Intentional daily skincare formulated for skin comfort, barrier resilience, and quiet confidence. Five considered steps—nothing excessive, nothing compromised.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#collection" class="btn-pill btn-primary">
+              <span>Explore Collection</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6"/>
+              </svg>
+            </a>
+            <button type="button" class="btn-pill btn-outline" id="hero-complete-set-btn">
+              <span>Complete Set — Rp450,000</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="hero-meta-panel" aria-label="Collection overview">
+          <div class="hero-meta-row">
+            <span class="font-mono-label">Formulation</span>
+            <span>5-Step Daily System</span>
+          </div>
+          <div class="hero-meta-row">
+            <span class="font-mono-label">Standards</span>
+            <span>BPOM &amp; Halal Certified</span>
+          </div>
+          <div class="hero-meta-row">
+            <span class="font-mono-label">Range</span>
+            <span class="tabular">Rp65,000 – Rp450,000</span>
+          </div>
+          <div class="hero-meta-row">
+            <span class="font-mono-label">Origin</span>
+            <span>Indonesia · Ships Worldwide</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Architectural Marquee -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span class="marquee-item">Quality in Every Touch <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Every Detail Has Meaning <span class="marquee-dot"></span></span>
+        <span class="marquee-item">BPOM Notified &amp; Halal Certified <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Excellence in Every Detail <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Daily Self-Care Essentials <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Quality in Every Touch <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Every Detail Has Meaning <span class="marquee-dot"></span></span>
+        <span class="marquee-item">BPOM Notified &amp; Halal Certified <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Excellence in Every Detail <span class="marquee-dot"></span></span>
+        <span class="marquee-item">Daily Self-Care Essentials <span class="marquee-dot"></span></span>
+      </div>
+    </div>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="section-pad-lg">
+      <div class="container philosophy-grid">
+        <div class="reveal-up">
+          <span class="font-mono-label section-eyebrow">01 / Our Approach</span>
+          <h2 class="font-display section-heading">Curated for Every Touch</h2>
+          <p class="prose" style="color:var(--ink-secondary);font-size:var(--text-lg);margin-bottom:1.5rem;">
+            Varnya is built around the belief that everyday beauty should feel unhurried, personal, and deeply considered. Starting with our five-piece skincare system, every texture is calibrated for daily comfort.
+          </p>
+          <p class="prose" style="color:var(--ink-secondary);">
+            We publish full ingredient transparency, pair clinically respected actives like Retinal, Copper Tripeptide-1, and Ectoin with barrier lipids, and design formulas that work harmoniously together.
+          </p>
+
+          <div class="pillars-list">
+            <div class="pillar-row">
+              <span class="pillar-num">01</span>
+              <div>
+                <div class="pillar-title">BPOM Notified &amp; Halal Certified</div>
+                <p class="pillar-desc">Manufactured in partnership with certified Indonesian formulation laboratories under strict safety and quality controls.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <span class="pillar-num">02</span>
+              <div>
+                <div class="pillar-title">Barrier-First Active Pairing</div>
+                <p class="pillar-desc">Brightening and renewal actives—Retinal, Tranexamic Acid, Alpha-Arbutin—cushioned by Ceramides, Panthenol, and Ectoin.</p>
+              </div>
+            </div>
+            <div class="pillar-row">
+              <span class="pillar-num">03</span>
+              <div>
+                <div class="pillar-title">Transparent Pricing &amp; Formulation</div>
+                <p class="pillar-desc">Clear IDR pricing, complete INCI disclosures, and honest routine guidance without inflated multi-step clutter.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="macro-frame reveal-up">
+          <img src="assets/images/texture-macro.jpg" alt="Close-up of Varnya satin cream swirl and translucent essence droplets on travertine stone" width="1000" height="1250" loading="lazy">
+          <figcaption class="macro-caption">
+            <span class="font-mono-label">Sensory Study · Satin &amp; Essence</span>
+            <span class="font-mono-label" style="color:var(--accent-bronze);">Texture 01–05</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Collection Section (Interactive 5-Step Showcase) -->
+    <section id="collection" class="collection-section section-pad-lg">
+      <div class="container">
+        <div class="collection-header reveal-up">
+          <div>
+            <span class="font-mono-label section-eyebrow">02 / Our Collection</span>
+            <h2 class="font-display section-heading" style="margin-bottom:0;">Five Essentials. One Cadence.</h2>
+          </div>
+          <p class="prose" style="color:var(--ink-secondary);max-width:42ch;">
+            Select any formula to inspect its active profile, full INCI list, and texture notes—or add the complete 5-step ritual to your bag.
+          </p>
+        </div>
+
+        <div class="collection-layout">
+          <!-- Sticky Left Spotlight -->
+          <div class="collection-spotlight reveal-up">
+            <div class="collection-photo-wrap">
+              <img src="assets/images/collection-lineup.jpg" alt="Varnya 5-piece skincare collection lined on warm limestone steps" width="1200" height="900" loading="lazy">
+            </div>
+
+            <div class="spotlight-details" id="product-spotlight" aria-live="polite">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+          </div>
+
+          <!-- Right Interactive SKU Index -->
+          <div class="reveal-up">
+            <div class="sku-list" id="sku-list" role="tablist" aria-label="Varnya Skincare Collection">
+              <!-- Populated dynamically by js/app.js -->
+            </div>
+
+            <div class="complete-set-banner">
+              <div>
+                <span class="font-mono-label" style="color:var(--accent-bronze);display:block;margin-bottom:0.35rem;">Full AM &amp; PM System</span>
+                <h3 class="font-display" style="font-size:1.85rem;line-height:1.1;">Varnya Complete Ritual Set</h3>
+                <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-top:0.25rem;">All 5 full-size formulations · <strong class="tabular">Rp450,000</strong></p>
+              </div>
+              <button type="button" class="btn-pill btn-primary" id="add-complete-set-btn">
+                Add Complete Set
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Obsidian AM / PM Ritual Band -->
+    <section id="ritual" class="ritual-band section-pad-lg">
+      <div class="container">
+        <div class="ritual-top reveal-up">
+          <div>
+            <span class="font-mono-label section-eyebrow">03 / Daily Cadence</span>
+            <h2 class="font-display section-heading" style="color:var(--ink-on-dark);margin-bottom:0;">AM Defense &amp; PM Renewal</h2>
+          </div>
+
+          <div class="ritual-switcher" role="tablist" aria-label="Select time of day">
+            <button type="button" class="ritual-tab is-active" data-ritual="AM" role="tab" aria-selected="true">Morning · AM</button>
+            <button type="button" class="ritual-tab" data-ritual="PM" role="tab" aria-selected="false">Evening · PM</button>
+          </div>
+        </div>
+
+        <div class="ritual-steps-grid" id="ritual-steps-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Stories -->
+    <section class="section-pad-lg">
+      <div class="container">
+        <div class="reveal-up" style="margin-bottom:2rem;">
+          <span class="font-mono-label section-eyebrow">04 / Customer Stories</span>
+          <h2 class="font-display section-heading" style="margin-bottom:0;">What They Say About Varnya</h2>
+        </div>
+
+        <div class="stories-grid reveal-up" id="stories-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal Section -->
+    <section id="journal" class="section-pad-lg hairline-top" style="background-color:var(--bg-surface);">
+      <div class="container">
+        <div class="collection-header reveal-up" style="margin-bottom:2rem;">
+          <div>
+            <span class="font-mono-label section-eyebrow">05 / Varnya Journal</span>
+            <h2 class="font-display section-heading" style="margin-bottom:0;">Notes on Skin &amp; Care</h2>
+          </div>
+          <span class="font-mono-label" style="color:var(--ink-tertiary);">4 Editorial Essays</span>
+        </div>
+
+        <div class="journal-list reveal-up" id="journal-list">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Concierge, FAQ & Reseller Section -->
+    <section id="concierge" class="section-pad-lg hairline-top">
+      <div class="container concierge-grid">
+        <div class="reveal-up">
+          <span class="font-mono-label section-eyebrow">06 / Help &amp; Support</span>
+          <h2 class="font-display section-heading">Questions &amp; Care Standards</h2>
+
+          <div class="faq-list" id="faq-list">
+            <!-- Populated dynamically by js/app.js -->
+          </div>
+        </div>
+
+        <div class="concierge-form-wrap reveal-up">
+          <div class="form-tabs" role="tablist" aria-label="Inquiry type">
+            <button type="button" class="form-tab is-active" data-form-mode="customer" role="tab" aria-selected="true">Customer Concierge</button>
+            <button type="button" class="form-tab" data-form-mode="reseller" role="tab" aria-selected="false">Become a Reseller</button>
+          </div>
+
+          <form id="concierge-form" novalidate>
+            <p id="form-intro" style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:1.5rem;">
+              Have a question about our formulas, your skin type, or an existing order? Fill out the form below and we will get back to you promptly.
+            </p>
+
+            <div class="field-group">
+              <label for="c-name" class="field-label">Full Name *</label>
+              <input id="c-name" name="name" type="text" class="field-input" autocomplete="name" placeholder="Your full name…" required>
+            </div>
+
+            <div class="field-group">
+              <label for="c-email" class="field-label">Email Address *</label>
+              <input id="c-email" name="email" type="email" inputmode="email" spellcheck="false" class="field-input" autocomplete="email" placeholder="name@domain.com…" required>
+            </div>
+
+            <div class="field-group" id="reseller-location-group" hidden>
+              <label for="c-region" class="field-label">City / Country &amp; Channel *</label>
+              <input id="c-region" name="region" type="text" class="field-input" placeholder="e.g. Jakarta — Online Boutique / Retail…">
+            </div>
+
+            <div class="field-group">
+              <label for="c-message" class="field-label">Message *</label>
+              <textarea id="c-message" name="message" rows="4" class="field-input" placeholder="Tell us how we can assist you…" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-pill btn-primary" style="width:100%;">
+              <span id="form-submit-label">Send Inquiry via WhatsApp / Email</span>
+            </button>
+
+            <p id="form-feedback" role="status" aria-live="polite" style="font-size:var(--text-xs);margin-top:0.85rem;color:var(--accent-bronze);"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Architectural Dark Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="display:flex;align-items:center;gap:0.75rem;margin-bottom:1.25rem;">
+            <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <path d="M7 9L15.5 27L24 9" stroke="#9E7B4F" stroke-width="1.5" stroke-linecap="square"/>
+              <path d="M16 27L24.5 9L29 19" stroke="#F4F0EA" stroke-width="1.2" stroke-linecap="square"/>
+              <line x1="20" y1="19" x2="29" y2="19" stroke="#9E7B4F" stroke-width="1.2"/>
+            </svg>
+            <span class="font-display" style="font-size:1.65rem;letter-spacing:0.05em;">VARNYA</span>
+          </div>
+          <p style="font-size:var(--text-sm);color:var(--ink-on-dark-muted);max-width:34ch;margin-bottom:1.5rem;">
+            Beauty, self-care, and lifestyle essentials for everyday life. Formulated in Indonesia with attention to every detail.
+          </p>
+          <a href="mailto:hello@varnyathefinesttouch.com" class="font-mono-label" style="color:var(--accent-bronze);">hello@varnyathefinesttouch.com</a>
+        </div>
+
+        <div>
+          <span class="font-mono-label footer-col-title">Explore</span>
+          <ul class="footer-links">
+            <li><a href="#top">Home</a></li>
+            <li><a href="#philosophy">About Varnya</a></li>
+            <li><a href="#collection">Our Collection</a></li>
+            <li><a href="#ritual">AM / PM Ritual</a></li>
+            <li><a href="#journal">Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="font-mono-label footer-col-title">Support</span>
+          <ul class="footer-links">
+            <li><a href="#concierge">Contact Concierge</a></li>
+            <li><a href="#concierge">FAQ &amp; Care</a></li>
+            <li><a href="#concierge">Shipping &amp; Returns</a></li>
+            <li><a href="#concierge" id="footer-reseller-link">Become a Reseller</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="font-mono-label footer-col-title">Connect</span>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6287762997429" target="_blank" rel="noopener noreferrer">WhatsApp (+62 877-6299-7429)</a></li>
+            <li><a href="https://www.instagram.com/varnyathefinesttouch" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@varnyathefinesttouch" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+            <li><a href="https://youtube.com/@varnyathefinesttouch" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+            <li><a href="https://www.facebook.com/share/1D78MezW2V/" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Varnya The Finest Touch. All rights reserved.</span>
+        <span>BPOM Notified · Halal Certified · Governed by Laws of the Republic of Indonesia</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Order Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="order-drawer" id="order-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
+    <div class="drawer-header">
+      <div>
+        <span class="font-mono-label" style="color:var(--accent-bronze);">Order Concierge</span>
+        <h2 id="drawer-title" class="font-display" style="font-size:1.75rem;">Your Ritual Bag</h2>
+      </div>
+      <button type="button" id="close-bag-btn" aria-label="Close bag" style="padding:0.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+
+    <div class="drawer-footer">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:0.75rem;">
+        <span class="font-mono-label">Subtotal (IDR)</span>
+        <span class="font-mono-label tabular" id="drawer-subtotal" style="font-size:1rem;color:var(--ink-primary);">Rp0</span>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label for="payment-method" class="field-label">Preferred Payment</label>
+        <select id="payment-method" class="field-input" style="padding:0.55rem 0.75rem;font-size:var(--text-sm);">
+          <option value="Bank Transfer (IDR)">Bank Transfer (IDR)</option>
+          <option value="PayPal (International)">PayPal (International)</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn-pill btn-primary" id="checkout-wa-btn" style="width:100%;">
+        Complete Order via WhatsApp
+      </button>
+      <p style="font-size:0.72rem;color:var(--ink-tertiary);text-align:center;margin-top:0.65rem;">
+        Processed Mon–Fri (15:00 WIB cutoff). Ships domestically &amp; worldwide.
+      </p>
+    </div>
+  </aside>
+
+  <!-- Journal Reader Modal -->
+  <div class="drawer-backdrop" id="journal-modal-backdrop" aria-hidden="true"></div>
+  <div id="journal-modal" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title" hidden style="position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:80;width:min(640px,92vw);max-height:82vh;overflow-y:auto;background:var(--bg-canvas);border:1px solid var(--border-hairline);padding:2.5rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <span class="font-mono-label" id="journal-modal-meta" style="color:var(--accent-bronze);"></span>
+      <button type="button" id="close-journal-btn" aria-label="Close article">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <h3 id="journal-modal-title" class="font-display" style="font-size:2.35rem;margin-bottom:1.25rem;"></h3>
+    <div id="journal-modal-body" class="prose" style="color:var(--ink-secondary);line-height:1.7;"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
