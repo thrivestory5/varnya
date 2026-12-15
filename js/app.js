@@ -7,7 +7,7 @@ import { BRAND, PRODUCTS, COMPLETE_SET, JOURNAL_ARTICLES, TESTIMONIALS, FAQS } f
 
 const state = {
   activeProductId: PRODUCTS[0].id,
-  inciExpanded: false,
+  spotlightTab: 'overview',
   activeRitual: 'AM',
   formMode: 'customer',
   bag: {} // { itemId: quantity }
@@ -73,7 +73,7 @@ function renderSkuList() {
   container.querySelectorAll('.sku-row').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.activeProductId = btn.dataset.productId;
-      state.inciExpanded = false;
+      state.spotlightTab = 'overview';
       renderSkuList();
       renderSpotlight();
     });
@@ -84,44 +84,173 @@ function renderSpotlight() {
   const product = PRODUCTS.find((p) => p.id === state.activeProductId) || PRODUCTS[0];
   const container = document.getElementById('product-spotlight');
 
+  let tabContent = '';
+  if (state.spotlightTab === 'overview') {
+    tabContent = `
+      <p style="margin-bottom:0.85rem;">${product.description}</p>
+      <div class="font-mono-label" style="color:var(--accent-bronze);margin-top:1rem;">Key Benefits</div>
+      <ul class="benefit-list">
+        ${product.keyBenefits.map((b) => `<li><span>${b}</span></li>`).join('')}
+      </ul>
+    `;
+  } else if (state.spotlightTab === 'actives') {
+    tabContent = `
+      <div class="ingredient-list">
+        ${product.keyIngredients.map((ing) => `
+          <div class="ingredient-item">
+            <div class="font-mono-label" style="color:var(--ink-primary);margin-bottom:0.25rem;">${ing.name}</div>
+            <div>${ing.detail}</div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (state.spotlightTab === 'usage') {
+    tabContent = `
+      <p style="margin-bottom:0.75rem;"><strong>Texture (${product.textureHeadline}):</strong> ${product.texture}</p>
+      <p style="margin-bottom:0.85rem;"><strong>How to Use:</strong> ${product.howToUse}</p>
+      <div class="font-mono-label" style="color:var(--accent-bronze);margin-top:0.75rem;">Usage Tips</div>
+      <ul class="benefit-list">
+        ${product.usageTipsList.map((t) => `<li><span>${t}</span></li>`).join('')}
+      </ul>
+    `;
+  } else {
+    tabContent = `<div class="inci-box" style="margin-bottom:0;">${product.inci}</div>`;
+  }
+
   container.innerHTML = `
     <div class="spotlight-top">
       <h3 class="spotlight-name">${product.name}</h3>
-      <span class="spotlight-price tabular">${product.priceFormatted}</span>
+      <span class="spotlight-price tabular" style="font-size:0.82rem;color:var(--accent-bronze);">${product.priceFormatted}</span>
     </div>
     <div class="spotlight-meta font-mono-label">
       <span>Step ${product.step}</span>
       <span>${product.volume}</span>
       <span>${product.time.join(' / ')}</span>
-    </div>
-    <p style="color:var(--ink-secondary);margin-bottom:0.85rem;">${product.summary}</p>
-    <p style="font-size:var(--text-sm);color:var(--ink-tertiary);"><strong>Texture:</strong> ${product.texture}</p>
-
-    <div class="actives-strip">
-      ${product.keyActives.map((a) => `<span class="active-tag">${a}</span>`).join('')}
+      <span>${product.tagline}</span>
     </div>
 
-    <div>
-      <button type="button" class="inci-toggle" id="toggle-inci-btn" aria-expanded="${state.inciExpanded}">
-        <span>${state.inciExpanded ? 'Hide Full INCI List −' : 'View Full INCI List +'}</span>
+    <div class="spotlight-tabs" role="tablist" aria-label="Product details">
+      <button type="button" class="spotlight-tab ${state.spotlightTab === 'overview' ? 'is-active' : ''}" data-tab="overview">Overview</button>
+      <button type="button" class="spotlight-tab ${state.spotlightTab === 'actives' ? 'is-active' : ''}" data-tab="actives">Key Ingredients</button>
+      <button type="button" class="spotlight-tab ${state.spotlightTab === 'usage' ? 'is-active' : ''}" data-tab="usage">Texture &amp; Use</button>
+      <button type="button" class="spotlight-tab ${state.spotlightTab === 'inci' ? 'is-active' : ''}" data-tab="inci">Full INCI</button>
+    </div>
+
+    <div class="spotlight-tab-panel">${tabContent}</div>
+
+    <div class="spotlight-actions">
+      <button type="button" class="btn-pill btn-primary" id="spotlight-add-btn">
+        Add ${product.name} to Bag
       </button>
-      ${state.inciExpanded ? `<div class="inci-box">${product.inci}</div>` : ''}
+      <button type="button" class="btn-pill btn-outline" id="view-product-dossier-btn">
+        View Product Dossier
+      </button>
     </div>
-
-    <button type="button" class="btn-pill btn-primary" id="spotlight-add-btn">
-      Add ${product.name} to Bag — ${product.priceFormatted}
-    </button>
   `;
 
-  document.getElementById('toggle-inci-btn').addEventListener('click', () => {
-    state.inciExpanded = !state.inciExpanded;
-    renderSpotlight();
+  container.querySelectorAll('.spotlight-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      state.spotlightTab = tab.dataset.tab;
+      renderSpotlight();
+    });
   });
 
   document.getElementById('spotlight-add-btn').addEventListener('click', () => {
     addToBag(product.id);
     openDrawer();
   });
+
+  document.getElementById('view-product-dossier-btn').addEventListener('click', () => {
+    openProductModal(product.id);
+  });
+}
+
+function openProductModal(productId) {
+  const product = PRODUCTS.find((p) => p.id === productId);
+  if (!product) return;
+
+  const modal = document.getElementById('product-modal');
+  const backdrop = document.getElementById('product-modal-backdrop');
+  document.getElementById('product-modal-eyebrow').textContent = `STEP ${product.step} · ${product.volume} · ${product.time.join(' & ')}`;
+  document.getElementById('product-modal-title').textContent = `${product.name} — ${product.tagline}`;
+
+  document.getElementById('product-modal-body').innerHTML = `
+    <div class="product-modal-grid">
+      <div>
+        <div class="product-modal-photo">
+          <img src="${product.image}" alt="Varnya ${product.name}">
+        </div>
+        <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border-hairline);">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.35rem;">The Varnya Difference</div>
+          <div style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:1rem;">${product.difference}</div>
+          <div class="font-mono-label" style="color:var(--ink-tertiary);margin-bottom:0.85rem;">Price: ${product.priceFormatted}</div>
+          <button type="button" class="btn-pill btn-primary" id="modal-add-bag-btn" style="width:100%;">Add to Bag</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="dossier-section" style="padding-top:0;">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.5rem;">Description</div>
+          <p style="font-size:var(--text-sm);color:var(--ink-secondary);line-height:1.7;">${product.description}</p>
+        </div>
+
+        <div class="dossier-section">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.5rem;">Key Benefits</div>
+          <ul class="benefit-list" style="font-size:var(--text-sm);color:var(--ink-secondary);">
+            ${product.keyBenefits.map((b) => `<li><span>${b}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="dossier-section">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.75rem;">Key Ingredients</div>
+          <div class="ingredient-list" style="font-size:var(--text-sm);color:var(--ink-secondary);">
+            ${product.keyIngredients.map((ing) => `
+              <div class="ingredient-item">
+                <div class="font-mono-label" style="color:var(--ink-primary);margin-bottom:0.2rem;">${ing.name}</div>
+                <div>${ing.detail}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="dossier-section">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.5rem;">Texture &amp; Finish — ${product.textureHeadline}</div>
+          <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:0.75rem;">${product.texture}</p>
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.5rem;">How to Use &amp; Tips</div>
+          <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:0.65rem;">${product.howToUse}</p>
+          <ul class="benefit-list" style="font-size:var(--text-sm);color:var(--ink-secondary);">
+            ${product.usageTipsList.map((t) => `<li><span>${t}</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="dossier-section">
+          <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.5rem;">Full Ingredients (INCI)</div>
+          <p style="font-size:var(--text-xs);color:var(--ink-secondary);line-height:1.65;">${product.inci}</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById('modal-add-bag-btn').addEventListener('click', () => {
+    addToBag(product.id);
+    modal.hidden = true;
+    backdrop.classList.remove('is-open');
+    openDrawer();
+  });
+
+  modal.hidden = false;
+  backdrop.classList.add('is-open');
+}
+
+function initProductModal() {
+  const modal = document.getElementById('product-modal');
+  const backdrop = document.getElementById('product-modal-backdrop');
+  const close = () => {
+    modal.hidden = true;
+    backdrop.classList.remove('is-open');
+  };
+  document.getElementById('close-product-modal-btn').addEventListener('click', close);
+  backdrop.addEventListener('click', close);
 }
 
 /* --------------------------------------------------------------------------
@@ -442,6 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderStories();
   renderJournal();
   initJournalModal();
+  initProductModal();
   renderFaq();
   initConciergeForm();
   renderBag();

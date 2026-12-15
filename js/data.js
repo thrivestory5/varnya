@@ -1,6 +1,6 @@
 /* ==========================================================================
    VARNYA — THE FINEST TOUCH
-   Verified Brand Catalog, Rituals, Journal & FAQ Data
+   Verified Brand Catalog, Full Product Dossiers, Rituals, Journal & FAQ Data
    ========================================================================== */
 
 export const BRAND = {
@@ -23,81 +23,214 @@ export const PRODUCTS = [
     id: 'pure-cleanser',
     step: '01',
     name: 'Pure Cleanser',
-    image: 'assets/images/products/pure-cleanser.jpg',
+    tagline: 'Pure Cleanse, Refined Glow',
     subtitle: 'Daily Barrier-Kind Wash',
+    image: 'assets/images/products/pure-cleanser.jpg',
     volume: '100 ml / 3.38 fl. oz.',
     price: null,
     priceFormatted: 'To Be Announced Soon',
     time: ['AM', 'PM'],
-    texture: 'Silky cushion gel-foam that rinses clean without stripping natural lipids.',
-    summary: 'A gentle everyday facial cleanser formulated to lift impurities, excess sebum, and light residue while preserving skin comfort.',
-    keyActives: ['Niacinamide', 'Panthenol (B5)', 'Alpha-Arbutin', 'Clair Blanche III', 'Aloe Vera', 'Phospholipids & Sphingolipids'],
-    inci: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Niacinamide, Panthenol, Alpha-Arbutin, Aloe Barbadensis Leaf Extract, Phospholipids, Sphingolipids, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Saxifraga Sarmentosa Extract, Acetyl Tyrosine, Arbutin, Glutathione, Aminopropyl Ascorbyl Phosphate.',
-    usageTip: 'Massage onto damp skin for 30 seconds morning and night, then rinse with lukewarm water.'
+    difference: 'Gentle Cleansing · Skin Comfort · Fresh Feel',
+    summary: 'A gentle daily facial cleanser formulated to effectively remove dirt, excess oil, and light makeup residue while helping maintain skin moisture and comfort.',
+    description: 'VARNYA THE FINEST TOUCH Pure Cleanser is a gentle daily facial cleanser formulated to effectively remove dirt, excess oil, and light makeup residue while helping maintain skin moisture and comfort. Enriched with Niacinamide, Panthenol, Aloe Vera, Phospholipids & Sphingolipids, together with a selected brightening active complex and botanical extracts, the formula helps improve the appearance of dull-looking skin and uneven skin tone while leaving skin feeling clean, fresh, soft, smooth, and comfortably hydrated without a dry or stripped sensation.',
+    keyBenefits: [
+      'Effectively cleanses dirt, excess oil, and light makeup residue.',
+      'Helps brighten the appearance of dull-looking skin.',
+      'Helps improve the appearance of uneven skin tone.',
+      'Helps maintain skin moisture after cleansing.',
+      'Helps support a healthy-looking skin barrier.',
+      'Leaves skin feeling soft, smooth, fresh, and hydrated.'
+    ],
+    keyActives: ['Niacinamide', 'Alpha-Arbutin', 'Clair Blanche III', 'Phospholipids & Sphingolipids', 'Panthenol', 'Aloe Vera'],
+    keyIngredients: [
+      { name: 'Niacinamide', detail: 'A versatile skincare active that helps improve the appearance of dull-looking skin and uneven skin tone while helping maintain skin moisture.' },
+      { name: 'Alpha Arbutin', detail: 'Helps improve the appearance of uneven skin tone and the appearance of dark spots.' },
+      { name: 'Clair Blanche III', detail: 'Helps brighten the appearance of dull-looking skin and promotes a more even-looking skin tone.' },
+      { name: 'Phospholipids & Sphingolipids', detail: 'Skin-conditioning lipids that help maintain skin moisture and support a soft, smooth, and comfortable skin feel.' }
+    ],
+    textureHeadline: 'Clean, Fresh, Soft, Smooth, Hydrated',
+    texture: 'A comfortable cleansing formula designed for a soft, gentle cleansing experience without leaving a heavy or tight after-feel.',
+    howToUse: 'Wet the face with clean water. Dispense an adequate amount of VARNYA Pure Cleanser onto the palm of your hand. Gently massage over the face using circular motions for approximately 30–60 seconds, paying attention to the T-zone. Rinse thoroughly with water and gently pat dry with a soft towel.',
+    usageTip: 'Use morning and evening. For heavier or waterproof makeup, use a suitable first-cleansing step before Pure Cleanser. Follow with VARNYA Essence Toner.',
+    usageTipsList: [
+      'Use morning and evening as part of your daily skincare routine.',
+      'Massage gently over the face; avoid rubbing the skin too vigorously.',
+      'Pay extra attention to areas that tend to accumulate excess oil, such as the T-zone.',
+      'For heavier or waterproof makeup, use a suitable makeup remover before Pure Cleanser.',
+      'Follow with VARNYA Essence Toner and continue with your serum and moisturizer.',
+      'Store in a cool, dry place away from direct sunlight.'
+    ],
+    inci: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Cocamide DEA, Sodium Chloride, Niacinamide, Panthenol, Aloe Barbadensis Leaf Extract, Phospholipids, Sphingolipids, Tranexamic Acid, Alpha-Arbutin, Aminopropyl Ascorbyl Phosphate, Geranium Robertianum Extract, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Thymus Serpyllum Extract, Alpinia Katsumadai Seed Extract, Glutathione, Phenoxyethanol, Glycerin, Propylene Glycol, Disodium EDTA, Chlorphenesin, Fragrance, Butylene Glycol, Propanediol, Pentylene Glycol, 1,2-Hexanediol, Sodium Metabisulfite, Sodium Citrate, Citric Acid.'
   },
   {
     id: 'essence-toner',
     step: '02',
     name: 'Essence Toner',
-    image: 'assets/images/products/essence-toner.jpg',
+    tagline: 'Hydrate, Brighten, Refined',
     subtitle: 'Hydrating Peptide Preparation',
+    image: 'assets/images/products/essence-toner.jpg',
     volume: '100 ml / 3.38 fl. oz.',
     price: null,
     priceFormatted: 'To Be Announced Soon',
     time: ['AM', 'PM'],
-    texture: 'Weightless, cushiony water-essence that absorbs in seconds with a dewy finish.',
-    summary: 'A hydrating and brightening preparation step that replenishes moisture post-cleansing and primes skin for targeted actives.',
-    keyActives: ['D-Panthenol', 'Honey Ferment Filtrate', 'Copper Tripeptide-1', 'Multi-Peptide Complex', 'Niacinamide'],
-    inci: 'Aqua, Glycerin, Niacinamide, Panthenol, Lactobacillus/Honey Ferment Filtrate, Copper Tripeptide-1, Acetyl Hexapeptide-8, Palmitoyl Tripeptide-1, Sodium Hyaluronate, Allantoin.',
-    usageTip: 'Press gently into clean skin with palms or a soft cotton pad before serum.'
+    difference: 'Hydrating Care · Brightening Support · Skin Balance',
+    summary: 'A lightweight hydrating essence toner formulated to help hydrate, refresh, and improve the appearance of the skin as part of your daily ritual.',
+    description: 'VARNYA THE FINEST TOUCH Essence Toner is a lightweight hydrating essence toner formulated to help hydrate, refresh, and improve the appearance of the skin as part of your daily skincare routine. Enriched with Panthenol, Honey Ferment Filtrate, Copper Tripeptide-1, Multi-Peptide Complex, and selected brightening actives and botanical extracts, it helps improve dull-looking skin and uneven tone while maintaining moisture, elasticity, and a healthy-looking barrier.',
+    keyBenefits: [
+      'Hydrates and refreshes skin immediately after cleansing.',
+      'Helps brighten the appearance of dull-looking skin and uneven tone.',
+      'Supports skin moisture, softness, and the appearance of elasticity.',
+      'Helps maintain a healthy-looking skin barrier.',
+      'Absorbs comfortably without a heavy or sticky feel.',
+      'Primes skin for serum and moisturizer.'
+    ],
+    keyActives: ['D-Panthenol', 'Honey Ferment Filtrate', 'Copper Tripeptide-1', 'Multi-Peptide Complex', 'Niacinamide', 'Botanical Brightening Complex'],
+    keyIngredients: [
+      { name: 'D-Panthenol', detail: 'A moisturizing and skin-conditioning ingredient that helps maintain skin moisture and comfort, leaving skin feeling soft and supple.' },
+      { name: 'Honey Ferment Filtrate', detail: 'A fermented honey-derived ingredient that helps maintain skin moisture and conditioning while supporting a fresh, healthy-looking complexion.' },
+      { name: 'Copper Tripeptide-1', detail: 'A peptide ingredient that helps maintain the appearance of skin elasticity and supports a smoother, more refined-looking complexion.' },
+      { name: 'Multi-Peptide Complex', detail: 'A selected combination of peptides and ferment-derived ingredients that helps maintain skin softness and elasticity.' },
+      { name: 'Niacinamide', detail: 'Helps improve the appearance of dull-looking skin and uneven skin tone while maintaining skin moisture.' },
+      { name: 'Botanical Brightening Complex', detail: 'A selected blend of botanical extracts that helps brighten dull-looking and uneven-toned skin.' }
+    ],
+    textureHeadline: 'Lightweight, Fresh, Comfortable',
+    texture: 'A lightweight essence toner texture that absorbs comfortably without leaving a heavy or sticky feeling, leaving skin hydrated, soft, supple, and ready for serum.',
+    howToUse: 'Use morning and evening after cleansing with VARNYA Pure Cleanser. Spray VARNYA Essence Toner directly onto the face from approximately 15–20 cm away using 2–4 sprays. Gently pat the skin with your palms until comfortably absorbed. Follow with VARNYA Active Serum and moisturizer.',
+    usageTip: 'Spray 2–4 mists from 15–20 cm away after cleansing, then gently press into skin with palms before serum.',
+    usageTipsList: [
+      'Use regularly morning and evening after cleansing.',
+      'Reapply whenever your skin needs added moisture and a fresh feel.',
+      'Follow with VARNYA Active Serum and moisturizer.',
+      'Store in a cool, dry place away from direct sunlight.'
+    ],
+    inci: 'Aqua, Butylene Glycol, Propylene Glycol, Glycerin, Methylpropanediol, Panthenol, Gluconobacter/Honey Ferment Filtrate, Copper Tripeptide-1, Niacinamide, Tranexamic Acid, Alpha-Arbutin, Caprylyl Glycol, Hexapeptide-9, Aminopropyl Ascorbyl Phosphate, Geranium Robertianum Extract, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Thymus Serpyllum Extract, Alpinia Katsumadai Seed Extract, Tripeptide-29, Tripeptide-1, Acetyl Hexapeptide-8, Lactobacillus/Collagen Ferment Filtrate, Glutathione, Phenoxyethanol, Chlorphenesin, PEG-40 Hydrogenated Castor Oil, Fragrance, Sodium Metabisulfite, Sodium Citrate, 1,2-Hexanediol, Citric Acid.'
   },
   {
     id: 'active-serum',
     step: '03',
     name: 'Active Serum',
-    image: 'assets/images/products/active-serum.jpg',
+    tagline: 'Refine Your Finest Glow',
     subtitle: 'Concentrated Radiance & Tone',
+    image: 'assets/images/products/active-serum.jpg',
     volume: '20 ml / 0.67 fl. oz.',
     price: null,
     priceFormatted: 'To Be Announced Soon',
     time: ['AM', 'PM'],
-    texture: 'Fast-absorbing satin serum with zero tackiness under moisturizer or sunscreen.',
-    summary: 'A concentrated daily serum pairing brightening actives with multi-weight hydration to refine tone, clarity, and bounce.',
-    keyActives: ['Niacinamide', 'Tranexamic Acid', 'Alpha-Arbutin', 'Copper Tripeptide-1', 'Milk Protein', 'Multi Hyaluronic Acid'],
-    inci: 'Aqua, Niacinamide, Tranexamic Acid, Alpha-Arbutin, Copper Tripeptide-1, Hydrolyzed Milk Protein, Sodium Hyaluronate, Hydrolyzed Hyaluronic Acid, Sodium Acetylated Hyaluronate, Panthenol.',
-    usageTip: 'Apply 2–3 drops across face and neck morning and evening before cream.'
+    difference: 'Brightening Care · Even-Looking Tone · Skin Refining',
+    summary: 'A concentrated daily serum formulated to brighten dull-looking skin, improve uneven tone, and refine the look of skin texture.',
+    description: 'With a lightweight, fast-absorbing texture, VARNYA THE FINEST TOUCH Active Serum provides daily brightening, hydrating, and skin-conditioning care while helping skin appear smoother, softer, and more radiant. Enriched with Niacinamide, a Peptide Complex, Milk Protein Complex, Multi Hyaluronic Acid Complex, and selected brightening and botanical ingredients, it cares for dullness, uneven tone, visible dark spots, early fine lines, and dehydrated-feeling skin.',
+    keyBenefits: [
+      'Helps brighten dull-looking skin and improve uneven skin tone.',
+      'Helps improve the appearance of dark spots and skin texture.',
+      'Helps skin appear smoother, softer, and more refined.',
+      'Helps improve the appearance of early fine lines.',
+      'Helps maintain skin elasticity and multi-depth moisture.',
+      'Leaves skin looking fresh, smooth, and visibly radiant.'
+    ],
+    keyActives: ['Peptide Complex', 'Nourishing Milk Protein', 'Multi Hyaluronic Acid', 'Niacinamide', 'Tranexamic Acid', 'Alpha-Arbutin'],
+    keyIngredients: [
+      { name: 'Peptide Repair & Refining Complex', detail: 'A peptide-focused complex (Copper Tripeptide-1 & Acetyl Hexapeptide-8) designed to support smoother, more refined-looking skin.' },
+      { name: 'Nourishing Milk Protein', detail: 'A skin-conditioning complex designed to help maintain softness and moisture for a comfortable skin feel.' },
+      { name: 'Multi Hyaluronic Acid', detail: 'A multi-form hydration complex designed to help maintain skin moisture and provide a comfortable, hydrated feel.' },
+      { name: 'Niacinamide', detail: 'Helps improve the appearance of dull-looking skin and uneven skin tone while maintaining moisture.' },
+      { name: 'Botanical Brightening Complex', detail: 'A selected blend of botanical extracts that helps brighten dull-looking and uneven-toned skin.' }
+    ],
+    textureHeadline: 'A Refined Serum Finish',
+    texture: 'A lightweight, silky serum texture that absorbs quickly into the skin without leaving a heavy or sticky feel, imparting a naturally healthy-looking glow.',
+    howToUse: 'Use morning and evening after cleansing and toning. Apply 2–3 drops of Active Serum to clean skin, spread evenly over face and neck, and pat gently until absorbed. Follow with Day Guard Cream or Night Repair Cream.',
+    usageTip: 'Apply 2–3 drops across face and neck morning and evening before moisturizer.',
+    usageTipsList: [
+      'Suitable for men and women concerned with dullness, dark spots, uneven tone, early fine lines, uneven texture, or dehydration.',
+      'Use morning and evening consistently for best visible clarity.',
+      'Follow with Day Guard Cream (AM) or Night Repair Cream (PM).'
+    ],
+    inci: 'Aqua, Niacinamide, Butylene Glycol, Glycerin, Methylpropanediol, Whey Protein, Tranexamic Acid, Alpha-Arbutin, Copper Tripeptide-1, Aminopropyl Ascorbyl Phosphate, Geranium Robertianum Extract, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Thymus Serpyllum Extract, Alpinia Katsumadai Seed Extract, Acetyl Hexapeptide-8, Glutathione, Phenoxyethanol, Triethanolamine, Xanthan Gum, Ammonium Polyacryloyldimethyl Taurate, PEG-40 Hydrogenated Castor Oil, Disodium EDTA, Ethylhexylglycerin, Lactose, Fragrance, Sodium Metabisulfite, Lactic Acid, Sodium Citrate, Propylene Glycol, Caprylyl Glycol, Citric Acid.'
   },
   {
     id: 'day-guard-cream',
     step: '04',
     name: 'Day Guard Cream',
-    image: 'assets/images/products/day-guard-cream.jpg',
+    tagline: 'Protect Your Finest Glow',
     subtitle: 'Daytime Moisture & UV Defense',
-    volume: '10 gr / 0.338 fl. oz.',
+    image: 'assets/images/products/day-guard-cream.jpg',
+    volume: '10 gr / 0.3381 fl. oz.',
     price: null,
     priceFormatted: 'To Be Announced Soon',
     time: ['AM'],
-    texture: 'Breathable, velvety day emulsion that sits seamlessly beneath makeup.',
-    summary: 'A protective daytime moisturizer uniting Ectoin, Chromabright®, and UV filters to shield skin against daily environmental stress.',
-    keyActives: ['Chromabright®', 'Ectoin', 'Niacinamide', 'Multi Hyaluronic Acid', 'Peptides', 'UV Filters'],
-    inci: 'Aqua, Ethylhexyl Methoxycinnamate, Titanium Dioxide, Niacinamide, Ectoin, Dimethylmethoxy Chromanyl Palmitate (Chromabright®), Sodium Hyaluronate, Palmitoyl Tripeptide-1, Glycerin.',
-    usageTip: 'Smooth evenly over face and neck as the final step of your morning skincare ritual.'
+    difference: 'Moisture Care · Brightening Support · Barrier Care',
+    summary: 'A multifunctional daily moisturizing cream formulated to care for skin exposed to everyday environmental conditions while maintaining a soft, radiant appearance.',
+    description: 'Enriched with UV filters, Chromabright®, Ectoin, Multi Hyaluronic Acid Complex, peptides, and brightening actives, VARNYA THE FINEST TOUCH Day Guard Cream provides daily moisturizing and skin-conditioning care in a comfortable cream texture. Designed for everyday use, it helps brighten dull-looking skin, improve uneven tone, maintain moisture throughout the day, and leave skin soft, supple, and refreshed.',
+    keyBenefits: [
+      'Helps protect skin from daily UV exposure.',
+      'Helps brighten dull-looking skin and improve uneven tone.',
+      'Helps maintain skin moisture throughout the day.',
+      'Helps improve the appearance of dark spots, texture, and fine lines.',
+      'Helps support skin barrier function and elasticity.',
+      'Comfortable finish suitable for wearing under makeup.'
+    ],
+    keyActives: ['Daily UV Care', 'Ectoin', 'Chromabright®', 'Multi Hyaluronic Acid', 'Niacinamide', 'Botanical Brightening Complex'],
+    keyIngredients: [
+      { name: 'Daily UV Care', detail: 'Formulated with selected UV-filter ingredients (Titanium Dioxide & Ethylhexyl Methoxycinnamate) as part of daily daytime skincare.' },
+      { name: 'Ectoin Environmental Care', detail: 'Helps maintain skin moisture and supports a comfortable, healthy-looking appearance against environmental stress.' },
+      { name: 'Multi Hyaluronic Acid', detail: 'A multi-form hydration complex designed to maintain skin moisture and suppleness.' },
+      { name: 'Chromabright®', detail: 'A cosmetic brightening active that helps improve dull-looking skin and supports a more even, radiant-looking complexion.' },
+      { name: 'Botanical Brightening Complex', detail: 'A selected blend of botanical extracts that helps brighten dull-looking and uneven-toned skin.' }
+    ],
+    textureHeadline: 'Soft, Supple, Smooth, and Nourished',
+    texture: 'A rich, comfortable cream texture that moisturizes deeply without leaving a heavy or greasy finish, sitting seamlessly beneath makeup.',
+    howToUse: 'After cleansing, toning, and applying Active Serum, take an appropriate amount of VARNYA Day Guard Cream and apply evenly over the face and neck. Gently massage until absorbed. For extended outdoor exposure, follow with a dedicated sunscreen as needed.',
+    usageTip: 'Smooth evenly over face and neck every morning. Pair with dedicated sunscreen for prolonged outdoor sun exposure.',
+    usageTipsList: [
+      'Use every morning as part of your daily skincare routine.',
+      'Apply dedicated sunscreen for additional protection during prolonged outdoor activities and reapply as directed.',
+      'Its comfortable finish makes it suitable for use before makeup.',
+      'Pair with VARNYA Night Repair Cream for your evening routine.'
+    ],
+    inci: 'Aqua, Butylene Glycol, Cyclopentasiloxane, Niacinamide, Cetearyl Alcohol, Isononyl Isononanoate, Caprylic/Capric Triglyceride, Titanium Dioxide, Ethylhexyl Methoxycinnamate, Lactobacillus/Collagen/Mesembryanthemum Crystallinum Leaf Extract Ferment Lysate, Allantoin, Polyamide-5, Alpha-Arbutin, Sodium Hyaluronate, Aminopropyl Ascorbyl Phosphate, Geranium Robertianum Extract, Paeonia Suffruticosa Root Extract, Scutellaria Baicalensis Root Extract, Thymus Serpyllum Extract, Ethylhexylglycerin, Hydrolyzed Hyaluronic Acid, Alpinia Katsumadai Seed Extract, Acetyl Hexapeptide-8, Glutathione, Phenoxyethanol, Cetyl Alcohol, PEG-20 Stearate, Ectoin, Ammonium Acryloyldimethyltaurate/VP Copolymer, Polyacrylate-13, Chlorphenesin, Polyisobutene, Dimethylmethoxy Chromanyl Palmitate, Disodium EDTA, Polysorbate 20, Polyglutamic Acid, Glycerin, Sorbitan Isostearate, T-Butyl Alcohol, Sodium Metabisulfite, Sodium Citrate, Citric Acid, Caprylyl Glycol, Hydroxypropyltrimonium Hyaluronate, Sodium Acetylated Hyaluronate.'
   },
   {
     id: 'night-repair-cream',
     step: '05',
     name: 'Night Repair Cream',
-    image: 'assets/images/products/night-repair-cream.jpg',
+    tagline: 'Wake Up to Refined Radiance',
     subtitle: 'Overnight Retinal & Ceramide Renewal',
-    volume: '10 gr / 0.338 fl. oz.',
+    image: 'assets/images/products/night-repair-cream.jpg',
+    volume: '10 gr / 0.3381 fl. oz.',
     price: null,
     priceFormatted: 'To Be Announced Soon',
     time: ['PM'],
-    texture: 'Cocooning, non-greasy night cream engineered for overnight barrier comfort.',
-    summary: 'An intensive overnight treatment combining Retinal with Ceramide Complex and Vitamin C to support smoother texture by morning.',
-    keyActives: ['Retinal', 'Ceramide Complex', 'Chromabright®', 'Vitamin C (AA2G/AAP)', 'Tranexamic Acid', 'Alpha-Arbutin'],
-    inci: 'Aqua, Retinal, Ceramide NP, Ceramide AP, Ceramide EOP, Aminopropyl Ascorbyl Phosphate, Niacinamide, Tranexamic Acid, Alpha-Arbutin, Dimethylmethoxy Chromanyl Palmitate, Phytosphingosine, Cholesterol.',
-    usageTip: 'Apply a pea-sized amount in the evening. Introduce 2–3 nights weekly if new to Retinal.'
+    difference: 'Overnight Care · Brightening Support · Moisture Care',
+    summary: 'A nourishing overnight cream formulated to care for the appearance, moisture, and overall comfort of the skin during the night.',
+    description: 'VARNYA THE FINEST TOUCH Night Repair Cream is enriched with Chromabright®, Retinal, Ceramide Complex, Vitamin C, Niacinamide, Alpha-Arbutin, Tranexamic Acid, and selected botanical extracts. It helps improve the appearance of dull-looking skin, uneven skin tone, fine lines, and skin texture, while helping maintain skin moisture and a healthy-looking skin barrier without a heavy or greasy finish.',
+    keyBenefits: [
+      'Helps brighten the appearance of dull-looking skin overnight.',
+      'Helps improve the appearance of uneven skin tone and fine lines.',
+      'Helps refine the appearance of skin texture.',
+      'Helps maintain skin moisture, softness, and elasticity.',
+      'Supports a healthy-looking skin barrier while you sleep.',
+      'Leaves skin feeling soft, supple, smooth, and nourished by morning.'
+    ],
+    keyActives: ['Retinal', 'Ceramide Complex', 'Chromabright®', 'Vitamin C', 'Niacinamide', 'Tranexamic Acid', 'Alpha-Arbutin'],
+    keyIngredients: [
+      { name: 'Retinal', detail: 'A next-generation vitamin A derivative that helps improve the appearance of fine lines and skin texture.' },
+      { name: 'Ceramide Complex', detail: 'Helps maintain skin moisture and supports a healthy-looking skin barrier.' },
+      { name: 'Chromabright®', detail: 'A cosmetic brightening active that helps improve dull-looking skin and supports an even, radiant complexion.' },
+      { name: 'Vitamin C', detail: 'Helps support brighter-looking skin and overall radiance.' },
+      { name: 'Niacinamide', detail: 'Helps improve dull-looking skin and uneven tone while maintaining skin moisture.' },
+      { name: 'Tranexamic Acid & Alpha Arbutin', detail: 'Help improve the appearance of uneven skin tone and dark spots.' },
+      { name: 'Botanical Brightening Complex', detail: 'A selected blend of botanical extracts that helps brighten dull-looking and uneven-toned skin.' }
+    ],
+    textureHeadline: 'Rich, Creamy & Comfortable',
+    texture: 'A rich creamy texture with a comfortable moisturizing feel that absorbs smoothly and leaves skin soft, supple, and nourished without a greasy finish.',
+    howToUse: 'After cleansing, toning, and applying Active Serum in the evening, take an adequate amount of VARNYA Night Repair Cream, apply evenly to face and neck (avoiding direct eye and lip areas), and gently massage until absorbed.',
+    usageTip: 'Apply a pea-sized amount in the evening. First-time Retinal users: start 2–3 nights weekly and use daytime sunscreen.',
+    usageTipsList: [
+      'For first-time Retinal users: start 2–3 times per week, then gradually increase frequency as skin adjusts.',
+      'Use sunscreen during the daytime while using Retinal-containing skincare.',
+      'Avoid direct contact with the eye and lip areas.',
+      'If using exfoliating products, adjust frequency according to skin comfort.'
+    ],
+    inci: 'Aqua, Cyclopentasiloxane, Butylene Glycol, Caprylic/Capric Triglyceride, Isononyl Isononanoate, Cetearyl Alcohol, Glycerin, Phenoxyethanol, Cetyl Alcohol, PEG-20 Stearate, Ammonium Acryloyldimethyltaurate/VP Copolymer, Polyacrylate-13, Gluconobacter/Honey Ferment Filtrate, Allantoin, Niacidamide, Retinal, Whey Protein, Sphingolipids, Tranexamic Acid, Alpha-Arbutin, Aminopropyl Ascorbyl Phosphate, Geranium Robertianum Extract, Scutellaria Baicalensis Root Extract, Thymus Serpyllum Extract, Alpinia Katsumadai Seed Extract, Glutathione, Chlorphenesin, Paeonia Suffruticosa Root Extract, Pentylene Glycol, Polyisobutene, Dimethylmethoxy Chromanyl Palmitate, Disodium EDTA, Phospholipids, Lecithin, Lactose, Polysorbate 20, Sorbitan Isostearate, T-Butyl Alcohol, Sodium Metabisulfite, Lactic Acid, Citric Acid.'
   }
 ];
 
@@ -132,7 +265,7 @@ export const JOURNAL_ARTICLES = [
     date: '13 Sep 2026',
     readTime: '2 min read',
     title: 'Getting to Know Retinal',
-    excerpt: 'Why we pair next-generation Retinal with Ceramides and Ectoin-inspired barrier support for effective overnight renewal with minimal irritation.'
+    excerpt: 'Why we pair next-generation Retinal with Ceramides and barrier-supporting lipids for effective overnight renewal with minimal irritation.'
   },
   {
     id: 'building-a-routine',

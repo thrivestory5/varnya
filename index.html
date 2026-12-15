@@ -434,6 +434,25 @@
     <div id="journal-modal-body" class="prose" style="color:var(--ink-secondary);line-height:1.7;"></div>
   </div>
 
+  <!-- Product Full Dossier Modal -->
+  <div class="drawer-backdrop" id="product-modal-backdrop" aria-hidden="true"></div>
+  <div id="product-modal" class="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" hidden>
+    <div class="product-modal-header">
+      <div>
+        <span class="font-mono-label" id="product-modal-eyebrow" style="color:var(--accent-bronze);"></span>
+        <h3 id="product-modal-title" class="font-display" style="font-size:clamp(1.85rem,3vw,2.65rem);line-height:1.05;"></h3>
+      </div>
+      <button type="button" id="close-product-modal-btn" aria-label="Close product details" style="padding:0.5rem;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M18 6L6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div id="product-modal-body" class="product-modal-body">
+      <!-- Populated dynamically by js/app.js -->
+    </div>
+  </div>
+
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
