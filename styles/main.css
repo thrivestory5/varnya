@@ -683,22 +683,15 @@ a {
 
 .collection-photo-wrap {
   border: 1px solid var(--border-hairline);
-  background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFEAE2 100%);
+  background-color: var(--bg-stone);
   overflow: hidden;
   margin-bottom: 1.75rem;
-  padding: 2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .collection-photo-wrap img {
   width: 100%;
-  max-height: 360px;
   aspect-ratio: 4 / 3;
-  object-fit: contain;
-  mix-blend-mode: multiply;
-  transition: transform var(--duration-default) var(--ease-emphasized);
+  object-fit: cover;
 }
 
 .spotlight-details {

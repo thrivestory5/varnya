@@ -83,11 +83,6 @@ function renderSkuList() {
 function renderSpotlight() {
   const product = PRODUCTS.find((p) => p.id === state.activeProductId) || PRODUCTS[0];
   const container = document.getElementById('product-spotlight');
-  const spotlightImg = document.getElementById('collection-spotlight-img');
-  if (spotlightImg && product.image) {
-    spotlightImg.src = product.image;
-    spotlightImg.alt = `Varnya ${product.name} — ${product.subtitle}`;
-  }
 
   container.innerHTML = `
     <div class="spotlight-top">
