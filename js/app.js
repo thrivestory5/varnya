@@ -140,7 +140,7 @@ function renderSpotlight() {
 
     <div class="spotlight-actions">
       <button type="button" class="btn-pill btn-primary" id="spotlight-add-btn">
-        Add ${product.name} to Bag
+        Add ${product.name} to Cart
       </button>
       <button type="button" class="btn-pill btn-outline" id="view-product-dossier-btn">
         View Product Dossier
@@ -184,7 +184,7 @@ function openProductModal(productId) {
           <div class="font-mono-label" style="color:var(--accent-bronze);margin-bottom:0.35rem;">The Varnya Difference</div>
           <div style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:1rem;">${product.difference}</div>
           <div class="font-mono-label" style="color:var(--ink-tertiary);margin-bottom:0.85rem;">Price: ${product.priceFormatted}</div>
-          <button type="button" class="btn-pill btn-primary" id="modal-add-bag-btn" style="width:100%;">Add to Bag</button>
+          <button type="button" class="btn-pill btn-primary" id="modal-add-bag-btn" style="width:100%;">Add to Cart</button>
         </div>
       </div>
 
@@ -489,7 +489,7 @@ function renderBag() {
   if (entries.length === 0) {
     body.innerHTML = `
       <div style="padding-block:3rem;text-align:center;">
-        <p class="font-display" style="font-size:1.65rem;margin-bottom:0.5rem;">Your ritual bag is empty</p>
+        <p class="font-display" style="font-size:1.65rem;margin-bottom:0.5rem;">Your ritual cart is empty</p>
         <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:1.5rem;">Begin with the 5-piece Complete Ritual Set or select individual steps from the collection.</p>
         <button type="button" class="btn-pill btn-outline" id="empty-add-set-btn">Add Complete Set</button>
       </div>
