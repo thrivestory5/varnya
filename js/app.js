@@ -318,10 +318,8 @@ function renderBag() {
   const catalog = getCatalogMap();
   const entries = Object.entries(state.bag);
   const totalCount = entries.reduce((sum, [, q]) => sum + q, 0);
-  const subtotal = entries.reduce((sum, [id, q]) => sum + (catalog[id]?.price || 0) * q, 0);
-
   document.getElementById('bag-count').textContent = String(totalCount);
-  document.getElementById('drawer-subtotal').textContent = formatIDR(subtotal);
+  document.getElementById('drawer-subtotal').textContent = 'To Be Announced Soon';
 
   const body = document.getElementById('drawer-body');
   if (entries.length === 0) {
@@ -329,7 +327,7 @@ function renderBag() {
       <div style="padding-block:3rem;text-align:center;">
         <p class="font-display" style="font-size:1.65rem;margin-bottom:0.5rem;">Your ritual bag is empty</p>
         <p style="font-size:var(--text-sm);color:var(--ink-secondary);margin-bottom:1.5rem;">Begin with the 5-piece Complete Ritual Set or select individual steps from the collection.</p>
-        <button type="button" class="btn-pill btn-outline" id="empty-add-set-btn">Add Complete Set (Rp450,000)</button>
+        <button type="button" class="btn-pill btn-outline" id="empty-add-set-btn">Add Complete Set</button>
       </div>
     `;
     document.getElementById('empty-add-set-btn').addEventListener('click', () => addToBag(COMPLETE_SET.id));
@@ -396,9 +394,8 @@ function initDrawer() {
     if (entries.length === 0) return;
 
     const payment = document.getElementById('payment-method').value;
-    const lines = entries.map(([id, qty]) => `- ${catalog[id].name} × ${qty} (${formatIDR(catalog[id].price * qty)})`);
-    const subtotal = entries.reduce((sum, [id, q]) => sum + catalog[id].price * q, 0);
-    const msg = `Hello Varnya Concierge, I would like to order:\n${lines.join('\n')}\n\nSubtotal: ${formatIDR(subtotal)}\nPayment: ${payment}`;
+    const lines = entries.map(([id, qty]) => `- ${catalog[id].name} × ${qty} (Price: ${catalog[id].priceFormatted})`);
+    const msg = `Hello Varnya Concierge, I am interested in:\n${lines.join('\n')}\n\nPricing: To Be Announced Soon\nPreferred Payment: ${payment}`;
     window.open(`https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
   });
 }
