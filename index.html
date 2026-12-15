@@ -252,18 +252,50 @@
       </div>
     </section>
 
-    <!-- Journal Section -->
+    <!-- Journal Section (Featured Story + 4-Column Searchable Grid) -->
     <section id="journal" class="section-pad-lg hairline-top" style="background-color:var(--bg-surface);">
       <div class="container">
-        <div class="collection-header reveal-up" style="margin-bottom:2rem;">
+        <div class="collection-header reveal-up" style="margin-bottom:2.5rem;">
           <div>
-            <span class="font-mono-label section-eyebrow">05 / Varnya Journal</span>
-            <h2 class="font-display section-heading" style="margin-bottom:0;">Notes on Skin &amp; Care</h2>
+            <span class="font-mono-label section-eyebrow">05 / The Varnya Journal</span>
+            <h2 class="font-display section-heading" style="margin-bottom:0;">Notes on Skin, Care &amp; Intention</h2>
           </div>
-          <span class="font-mono-label" style="color:var(--ink-tertiary);">4 Editorial Essays</span>
+          <p class="prose" style="color:var(--ink-secondary);max-width:42ch;">
+            A space to share insights, inspiration, and stories on skincare, beauty, and everyday rituals.
+          </p>
         </div>
 
-        <div class="journal-list reveal-up" id="journal-list">
+        <!-- Featured Story Split Block -->
+        <div class="journal-featured reveal-up">
+          <div class="journal-featured-media">
+            <img src="assets/images/journal/featured-portrait.webp" alt="The Art of Everyday Care — Varnya beauty portrait" width="900" height="1320" loading="lazy">
+          </div>
+          <div class="journal-featured-content">
+            <span class="font-mono-label" style="color:var(--accent-bronze);">Featured Story · 10 Oct 2026 · 3 min read</span>
+            <h3 class="font-display" style="font-size:clamp(2rem,3.4vw,3rem);line-height:1.05;margin-top:0.75rem;margin-bottom:1.15rem;">
+              The Art of Everyday Care
+            </h3>
+            <p class="prose" style="color:var(--ink-secondary);margin-bottom:1.75rem;">
+              Discover simpler ways to care for yourself through insights on daily routines, skincare ingredients, and everyday choices that help you better understand your personal care needs.
+            </p>
+            <div>
+              <button type="button" class="btn-pill btn-outline" id="featured-journal-btn">
+                Read Featured Essay
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search Bar & 4-Column Grid -->
+        <div class="journal-search-row reveal-up">
+          <span class="font-mono-label" style="color:var(--ink-tertiary);">4 Editorial Essays</span>
+          <div class="journal-search-wrap">
+            <label for="journal-search" class="sr-only">Search journal essays</label>
+            <input id="journal-search" type="search" class="field-input" placeholder="Search posts…" style="padding:0.65rem 1rem;font-size:var(--text-sm);">
+          </div>
+        </div>
+
+        <div class="journal-grid reveal-up" id="journal-list">
           <!-- Populated dynamically by js/app.js -->
         </div>
       </div>
@@ -421,17 +453,20 @@
 
   <!-- Journal Reader Modal -->
   <div class="drawer-backdrop" id="journal-modal-backdrop" aria-hidden="true"></div>
-  <div id="journal-modal" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title" hidden style="position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:80;width:min(640px,92vw);max-height:82vh;overflow-y:auto;background:var(--bg-canvas);border:1px solid var(--border-hairline);padding:2.5rem;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+  <div id="journal-modal" role="dialog" aria-modal="true" aria-labelledby="journal-modal-title" hidden style="position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:80;width:min(760px,94vw);max-height:88vh;overflow-y:auto;background:var(--bg-canvas);border:1px solid var(--border-hairline);padding:clamp(1.5rem,3vw,2.75rem);">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
       <span class="font-mono-label" id="journal-modal-meta" style="color:var(--accent-bronze);"></span>
-      <button type="button" id="close-journal-btn" aria-label="Close article">
+      <button type="button" id="close-journal-btn" aria-label="Close article" style="padding:0.35rem;">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <path d="M18 6L6 18M6 6l12 12"/>
         </svg>
       </button>
     </div>
-    <h3 id="journal-modal-title" class="font-display" style="font-size:2.35rem;margin-bottom:1.25rem;"></h3>
-    <div id="journal-modal-body" class="prose" style="color:var(--ink-secondary);line-height:1.7;"></div>
+    <h3 id="journal-modal-title" class="font-display" style="font-size:clamp(2rem,3.2vw,2.65rem);line-height:1.08;margin-bottom:1.25rem;"></h3>
+    <div id="journal-modal-cover-wrap" style="margin-bottom:1.75rem;border:1px solid var(--border-hairline);overflow:hidden;">
+      <img id="journal-modal-cover" src="" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+    </div>
+    <div id="journal-modal-body" class="journal-modal-prose prose"></div>
   </div>
 
   <!-- Product Full Dossier Modal -->

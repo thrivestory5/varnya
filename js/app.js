@@ -302,16 +302,39 @@ function renderStories() {
   `).join('');
 }
 
-function renderJournal() {
+function renderJournal(filterQuery = '') {
   const container = document.getElementById('journal-list');
-  container.innerHTML = JOURNAL_ARTICLES.map((a) => `
-    <article class="journal-row">
-      <div class="font-mono-label" style="color:var(--accent-bronze);">${a.category}</div>
-      <h3 class="journal-title">${a.title}</h3>
-      <p class="journal-excerpt">${a.excerpt}</p>
-      <div style="text-align:right;">
-        <button type="button" class="font-mono-label read-article-btn" data-article-id="${a.id}" style="text-decoration:underline;text-underline-offset:4px;">
-          Read (${a.readTime})
+  const q = filterQuery.trim().toLowerCase();
+  const filtered = q
+    ? JOURNAL_ARTICLES.filter((a) =>
+        a.title.toLowerCase().includes(q) ||
+        a.category.toLowerCase().includes(q) ||
+        a.excerpt.toLowerCase().includes(q)
+      )
+    : JOURNAL_ARTICLES;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="color:var(--ink-secondary);grid-column:1/-1;padding-block:2rem;">No journal essays match “${filterQuery}”.</p>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map((a) => `
+    <article class="journal-card">
+      <div>
+        <button type="button" class="journal-card-thumb read-article-btn" data-article-id="${a.id}" aria-label="Read ${a.title}">
+          <img src="${a.image}" alt="${a.title}" width="600" height="360" loading="lazy">
+        </button>
+        <div class="font-mono-label" style="color:var(--accent-bronze);font-size:0.65rem;">${a.category}</div>
+        <h3 class="journal-title">
+          <button type="button" class="read-article-btn" data-article-id="${a.id}" style="text-align:left;">${a.title}</button>
+        </h3>
+        <p class="journal-excerpt">${a.excerpt}</p>
+      </div>
+      <div class="journal-card-meta">
+        <span>${a.author}</span>
+        <span>${a.date} · ${a.readTime}</span>
+        <button type="button" class="font-mono-label read-article-btn" data-article-id="${a.id}" style="text-align:left;margin-top:0.45rem;color:var(--ink-primary);text-decoration:underline;text-underline-offset:4px;">
+          Read Essay →
         </button>
       </div>
     </article>
@@ -328,12 +351,14 @@ function openJournalModal(articleId) {
 
   const modal = document.getElementById('journal-modal');
   const backdrop = document.getElementById('journal-modal-backdrop');
-  document.getElementById('journal-modal-meta').textContent = `${article.category} · ${article.date} · ${article.readTime}`;
+  document.getElementById('journal-modal-meta').textContent = `${article.category} · ${article.author} · ${article.date} · ${article.readTime}`;
   document.getElementById('journal-modal-title').textContent = article.title;
-  document.getElementById('journal-modal-body').innerHTML = `
-    <p style="margin-bottom:1rem;">${article.excerpt}</p>
-    <p>At Varnya, we believe skincare should never feel like a chore or a guessing game. By focusing on five purposeful formulas—Pure Cleanser, Essence Toner, Active Serum, Day Guard Cream, and Night Repair Cream—your skin receives steady nourishment morning and night.</p>
-  `;
+
+  const coverImg = document.getElementById('journal-modal-cover');
+  coverImg.src = article.image;
+  coverImg.alt = article.title;
+
+  document.getElementById('journal-modal-body').innerHTML = article.contentHtml;
 
   modal.hidden = false;
   backdrop.classList.add('is-open');
@@ -342,12 +367,22 @@ function openJournalModal(articleId) {
 function initJournalModal() {
   const modal = document.getElementById('journal-modal');
   const backdrop = document.getElementById('journal-modal-backdrop');
+  const searchInput = document.getElementById('journal-search');
+  const featuredBtn = document.getElementById('featured-journal-btn');
+
   const close = () => {
     modal.hidden = true;
     backdrop.classList.remove('is-open');
   };
   document.getElementById('close-journal-btn').addEventListener('click', close);
   backdrop.addEventListener('click', close);
+
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => renderJournal(e.target.value));
+  }
+  if (featuredBtn) {
+    featuredBtn.addEventListener('click', () => openJournalModal(JOURNAL_ARTICLES[0].id));
+  }
 }
 
 function renderFaq() {

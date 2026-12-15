@@ -245,35 +245,97 @@ export const COMPLETE_SET = {
 export const JOURNAL_ARTICLES = [
   {
     id: 'art-of-everyday-care',
-    category: 'RITUAL',
+    category: 'THE ART OF EVERYDAY CARE',
     date: '10 Oct 2026',
     readTime: '3 min read',
+    author: 'Varnya Editorial Team',
+    image: 'assets/images/journal/art-of-everyday-care.png',
     title: 'How to Start a Simple Everyday Skincare Routine',
-    excerpt: 'Consistency outperforms complexity. A four-step cadence—cleanse, hydrate, treat, and protect—builds resilient skin without overwhelm.'
+    excerpt: 'Taking care of your skin does not always require a long routine or a large collection of products. Starting with the basics and staying consistent is the best way.',
+    contentHtml: `
+      <p>Taking care of your skin does not always require a long routine or a large collection of products. Sometimes, starting with the basics and following a routine consistently is a good way to understand what your skin needs.</p>
+      <p>With so many skincare products available, it helps to focus on what works for your skin rather than feeling the need to try everything. A simple routine can make daily skincare feel more manageable, comfortable, and easier to maintain.</p>
+      <h4>1. Understand Your Skin’s Needs</h4>
+      <p>Everyone has different skin needs and conditions. Some people have dry skin, others have oily or combination skin, while some may experience sensitivity. Before choosing skincare products, pay attention to how your skin feels throughout the day. Noticing these small details can help you make more informed choices about your routine.</p>
+      <h4>2. Start with the Basics</h4>
+      <p>You do not need to begin with a long list of products. A simple routine can start with three essential steps: <strong>Cleansing</strong> to remove dirt, excess oil, and residue; <strong>Moisturizing</strong> to maintain skin comfort; and <strong>Sun protection</strong> in the morning to shield against ultraviolet radiation.</p>
+      <h4>3. Understand What Each Product Does</h4>
+      <p>Facial cleansers help clean the skin, toners complement your routine depending on formulation, serums address specific concerns, and face creams help maintain moisture. Take time to read ingredient lists and introduce new products gradually so you can observe how your skin responds.</p>
+      <h4>4. Consistency Matters More Than Complexity</h4>
+      <p>A simple routine is often easier to maintain, especially when your days are busy. Give yourself time to understand how your skin responds. If irritation or discomfort occurs, stop using the suspected product and seek advice from a healthcare professional if needed.</p>
+      <h4>5. Make Self-Care Part of Everyday Life</h4>
+      <p>Taking care of yourself is not about owning as many products as possible. What matters more is making choices that suit your needs, comfort, and lifestyle. At Varnya, we believe self-care should be a comfortable part of everyday life.</p>
+      <p class="font-mono-label" style="margin-top:1.5rem;color:var(--accent-bronze);">Varnya — The Finest Touch. This article is for informational purposes only and does not replace professional medical advice.</p>
+    `
   },
   {
     id: 'beauty-perspective',
-    category: 'PERSPECTIVE',
+    category: 'OUR PERSPECTIVE',
     date: '15 Sep 2026',
     readTime: '2 min read',
+    author: 'Varnya Editorial Team',
+    image: 'assets/images/journal/our-perspective.png',
     title: 'Beauty Doesn’t Have One Definition',
-    excerpt: 'Every skin carries its own rhythm, climate, and story. Our formulations focus on comfort and quiet confidence rather than rigid ideals.'
+    excerpt: 'Beauty is often presented as if there is a certain way we are supposed to look. What one person finds beautiful may be completely different from someone else.',
+    contentHtml: `
+      <p>Beauty is often presented as if there is a certain way we are supposed to look. A particular skin tone. A certain feature. A specific age. A certain way of dressing or presenting ourselves. But beauty has never really been that simple. What one person finds beautiful may be completely different from what someone else sees. And that’s okay. Beauty can be personal.</p>
+      <h4>Beauty Changes With Us</h4>
+      <p>The way we see beauty can change over time. What mattered to us a few years ago may not matter as much today. We may become more comfortable with our natural features, change the way we care for ourselves, or simply discover a different sense of what makes us feel good. As we grow, our perspective can grow with us.</p>
+      <h4>It’s Not About Looking a Certain Way</h4>
+      <p>Taking care of your appearance can be enjoyable. Skincare, makeup, fragrance, haircare, or simply choosing what to wear can all be ways of expressing yourself. But caring for yourself doesn’t have to come from feeling that something about you needs to be fixed. It can simply be about feeling comfortable in your own skin.</p>
+      <h4>Choose What Works for You</h4>
+      <p>There is no shortage of advice about what we should use or how we should look. Instead of trying to follow every recommendation, it can be helpful to ask a simpler question: <em>Does this work for me?</em> Your skin, your preferences, your lifestyle, and your needs are your own.</p>
+      <h4>Beauty Is Not a Competition</h4>
+      <p>Someone else’s beauty doesn’t take anything away from yours. There is no finish line and no single standard that everyone needs to reach. Beauty can exist in many different forms, at different ages, and in different stages of life.</p>
+      <h4>Beauty, On Your Own Terms</h4>
+      <p>Perhaps a more thoughtful approach to beauty begins with listening to yourself—understanding what you need, choosing what feels right, and allowing yourself to change your mind as you grow. Beauty doesn’t have to be defined for you. You get to define what it means to you.</p>
+    `
+  },
+  {
+    id: 'skin-and-care',
+    category: 'SKIN & CARE',
+    date: '13 Sep 2026',
+    readTime: '2 min read',
+    author: 'Varnya Editorial Team',
+    image: 'assets/images/journal/skin-and-care.png',
+    title: 'Building a Simple Skincare Routine',
+    excerpt: 'A good skincare routine doesn’t have to be complicated. Start with understanding what your skin needs, choosing purposeful products, and giving it time.',
+    contentHtml: `
+      <p><strong>A good skincare routine doesn’t have to be complicated.</strong> With so many products, ingredients, and skincare trends to choose from, building a routine can sometimes feel overwhelming. A simple routine starts with understanding what your skin needs, choosing products with a clear purpose, and giving yourself time to see how your skin responds.</p>
+      <h4>Start With the Basics</h4>
+      <p>A simple skincare routine usually begins with a few essential steps: cleansing, preparing the skin, and applying a product suited to the needs of your routine. You don’t need to use every product available—start with the basics, then consider what else may be useful based on how your skin feels.</p>
+      <h4>Know What Your Routine Needs</h4>
+      <p>Before adding another product, take a moment to understand what you are already using. Consider the texture, how often you use each product, and how the products fit together. A routine that is easy to follow is often easier to maintain consistently than one with too many steps.</p>
+      <h4>Morning and Evening Routines</h4>
+      <p>Your morning and evening routines don’t have to be identical. Some products fit naturally into your morning routine, while others are more suitable for the evening. What matters is understanding how each product is intended to be used.</p>
+      <h4>Give Your Routine Time</h4>
+      <p>Avoid changing several products at once if you are trying to understand how your skin responds to a new formula. Keeping your routine simple makes it easier to notice what works well for you.</p>
+      <h4>Less Can Be More</h4>
+      <p>Skincare is personal. The goal is not to have the most products, but to create a routine you understand and feel comfortable maintaining. With a little consistency and attention, your routine becomes a simple part of everyday care.</p>
+    `
   },
   {
     id: 'getting-to-know-retinal',
     category: 'INGREDIENTS',
     date: '13 Sep 2026',
     readTime: '2 min read',
+    author: 'Varnya Editorial Team',
+    image: 'assets/images/journal/ingredients.png',
     title: 'Getting to Know Retinal',
-    excerpt: 'Why we pair next-generation Retinal with Ceramides and barrier-supporting lipids for effective overnight renewal with minimal irritation.'
-  },
-  {
-    id: 'building-a-routine',
-    category: 'SKIN & CARE',
-    date: '13 Sep 2026',
-    readTime: '2 min read',
-    title: 'Building a Balanced AM & PM Routine',
-    excerpt: 'Separating daytime environmental defense from evening cellular recovery lets each active ingredient perform at its peak.'
+    excerpt: 'Retinal has become an increasingly recognized ingredient in modern skincare, valued for supporting smoother, more refined, and even-looking skin.',
+    contentHtml: `
+      <p>Retinal has become an increasingly recognized ingredient in modern skincare. Known for its place within the retinoid family, retinal is valued for its ability to support the appearance of smoother, more refined, and more even-looking skin.</p>
+      <h4>What Is Retinal?</h4>
+      <p>Retinal, also known as retinaldehyde, is a vitamin A derivative belonging to the retinoid family. It works through a conversion process in the skin before becoming retinoic acid, the active form of vitamin A. Because retinal requires fewer conversion steps than retinol, it is often considered a more direct form of cosmetic retinoid care.</p>
+      <h4>Why Is Retinal Used in Skincare?</h4>
+      <p>With consistent use, retinal can help support the appearance of smoother-looking skin, more even-looking skin tone, refined texture, a brighter-looking complexion, and reduced appearance of fine lines. The goal is not to transform the skin overnight, but to support gradual, visible improvement as part of a consistent routine.</p>
+      <h4>Retinal vs. Retinol</h4>
+      <p>Retinal requires one conversion step to become retinoic acid, while retinol requires two. This difference in conversion pathways is one reason retinal has gained attention in modern cosmetic formulations, though overall experience still depends on formulation, supporting ingredients, and how the product is used.</p>
+      <h4>How to Introduce Retinal Into Your Routine</h4>
+      <p>If retinal is new to your routine, start gradually—begin with less frequent use and allow your skin time to adjust. Avoid introducing multiple strong active ingredients at the same time, and always pair retinal use with daily daytime sunscreen.</p>
+      <h4>A Thoughtful Approach to Actives</h4>
+      <p>An effective skincare routine is not about using the greatest number of products; it is about understanding what each ingredient is designed to do and choosing a formula that fits your skin and your routine.</p>
+    `
   }
 ];
 
