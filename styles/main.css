@@ -30,7 +30,7 @@ body {
   line-height: var(--leading-normal);
   color: var(--ink-primary);
   background-color: var(--bg-canvas);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -676,9 +676,12 @@ a {
   }
 }
 
-.collection-spotlight {
-  position: sticky;
-  top: calc(var(--nav-height) + 1.5rem);
+@media (min-width: 1024px) {
+  .collection-spotlight,
+  .collection-index {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+  }
 }
 
 .collection-photo-wrap {
